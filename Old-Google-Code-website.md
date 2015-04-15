@@ -1,0 +1,2 @@
+The old Google Code site is still visible at
+<http://mdanalysis.googlecode.com> but see [Issue #223](https://github.com/MDAnalysis/mdanalysis/issues/223) for background but will have disappeared by January 2016.
