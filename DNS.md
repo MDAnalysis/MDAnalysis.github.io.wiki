@@ -1,4 +1,4 @@
-We have our own domain **mdanalysis.org** (registered with [GoDaddy](https://sso.godaddy.com); @orbeckst is responsible for paying and administrating the domain). We set up [a custom domain with GitHub pages](https://help.github.com/articles/setting-up-a-custom-domain-with-github-pages/) so that our website is hosted as GH pages but appears under our domain, specifically as http://www.mdanalysis.org and http://mdanalysis.org.
+We have our own domain **mdanalysis.org** (registered with [GoDaddy](https://sso.godaddy.com); [@orbeckst](https://github.com/orbeckst) is responsible for paying and administrating the domain). We set up [a custom domain with GitHub pages](https://help.github.com/articles/setting-up-a-custom-domain-with-github-pages/) so that our website is hosted as GH pages but appears under our domain, specifically as http://www.mdanalysis.org and http://mdanalysis.org.
 
 ## Repository urls
 
