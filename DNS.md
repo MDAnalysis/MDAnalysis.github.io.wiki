@@ -19,6 +19,7 @@ wiki | http://wiki.mdanalysis.org | [wiki](https://github.com/MDAnalysis/mdanaly
 issues |  http://issues.mdanalysis.org | [issue tracker](https://github.com/MDAnalysis/mdanalysis/issues)  | `https://github.com/MDAnalysis/mdanalysis/issues` | GitHub
 source | http://source.mdanalysis.org | [GitHub repository](https://github.com/MDAnalysis/mdanalysis) | `https://github.com/MDAnalysis/mdanalysis`| GitHub
 download | http://download.mdanalysis.org | [download page](https://pypi.python.org/pypi/MDAnalysis) | `https://pypi.python.org/pypi/MDAnalysis` |  PyPi
+dev | http://dev.mdanalysis.org | [develop branch docs](http://www.mdanalysis.org/mdanalysis/package/doc/html/) (change if we need a more comprehensive *developer* site) | `http://www.mdanalysis.org/mdanalysis/package/doc/html/` | GitHub
 devdocs | http://devdocs.mdanalysis.org |  [develop branch docs](http://www.mdanalysis.org/mdanalysis/package/doc/html/) | `http://www.mdanalysis.org/mdanalysis/package/doc/html/` | GitHub
 help | http://help.mdanalysis.org | [user discussion mailing list](http://groups.google.com/group/mdnalysis-discussion) | `http://groups.google.com/group/mdnalysis-discussion`  | Google
 users | http://users.mdanalysis.org | [user discussion mailing list](http://groups.google.com/group/mdnalysis-discussion) | `http://groups.google.com/group/mdnalysis-discussion`  | Google
