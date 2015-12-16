@@ -14,6 +14,7 @@ At the moment:
 
 subdomain    | url |   target | target url | real host
 ------------------ | --- | --------- | ------------ | ----------
+blog | http://blog.mdanalysis.org | [blog](http://www.mdanalysis.org/blog) | `http://www.mdanalysis.org/blog` | GitHub
 docs | http://docs.mdanalysis.org | [release docs](https://pythonhosted.org/MDAnalysis/) | `https://pythonhosted.org/MDAnalysis/` | pythonhosted
 wiki | http://wiki.mdanalysis.org | [wiki](https://github.com/MDAnalysis/mdanalysis/wiki) | `https://github.com/MDAnalysis/mdanalysis/wiki` | GitHub
 issues |  http://issues.mdanalysis.org | [issue tracker](https://github.com/MDAnalysis/mdanalysis/issues)  | `https://github.com/MDAnalysis/mdanalysis/issues` | GitHub
