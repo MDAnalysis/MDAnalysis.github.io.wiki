@@ -23,7 +23,6 @@ issues |  http://issues.mdanalysis.org | [issue tracker](https://github.com/MDAn
 source | http://source.mdanalysis.org | [GitHub repository](https://github.com/MDAnalysis/mdanalysis) | `https://github.com/MDAnalysis/mdanalysis`| GitHub
 download | http://download.mdanalysis.org | [download page](https://pypi.python.org/pypi/MDAnalysis) | `https://pypi.python.org/pypi/MDAnalysis` |  PyPi
 developers | http://developers.mdanalysis.org | [developer mailing list](https://groups.google.com/group/mdnalysis-devel) | `https://groups.google.com/group/mdnalysis-devel` | Google
-dev | http://dev.mdanalysis.org | [develop branch docs](http://www.mdanalysis.org/mdanalysis/package/doc/html/) (change if we need a more comprehensive *developer* site) | `http://www.mdanalysis.org/mdanalysis/package/doc/html/` | GitHub
 devdocs | http://devdocs.mdanalysis.org |  [develop branch docs](http://www.mdanalysis.org/mdanalysis/package/doc/html/) | `http://www.mdanalysis.org/mdanalysis/package/doc/html/` | GitHub
 help | https://help.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
 users | https://users.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
