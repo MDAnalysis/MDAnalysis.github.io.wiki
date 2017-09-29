@@ -1,6 +1,9 @@
 We have our own domain **mdanalysis.org** (registered with [GoDaddy](https://sso.godaddy.com); [@orbeckst](https://github.com/orbeckst) is responsible for paying and administrating the domain). We set up [a custom domain with GitHub pages](https://help.github.com/articles/setting-up-a-custom-domain-with-github-pages/) so that our website is hosted as GH pages but appears under our domain, specifically as http://www.mdanalysis.org and http://mdanalysis.org.
 
-The *nameservers* are under [Cloudflare](https://www.cloudflare.com/)'s control (since 2017-09-28) so that we get a free SSL certificate and can have website and docs appear under SSL, i.e., https://mdanalysis.org (following the instructions from gsempe [Build a fast, secured and free static site in less than 3 hours](https://fillmem.com/post/fast-secured-and-free-static-site/)).
+The *nameservers* are under [Cloudflare](https://www.cloudflare.com/)'s control (since 2017-09-28) so that we get a free SSL certificate and can have website and docs appear under SSL, i.e., https://mdanalysis.org (following the instructions from gsempe [Build a fast, secured and free static site in less than 3 hours](https://fillmem.com/post/fast-secured-and-free-static-site/)). [DNSSEC](https://support.cloudflare.com/hc/en-us/articles/209641907-How-does-DNSSEC-work-) was also enabled (by following the Cloudflare instructions for [How to add a DS record to GoDaddy](https://support.cloudflare.com/hc/en-us/articles/213586148)).
+
+SSL is not enforced (and in fact, the previously established [subdomain forwarding](#subdomains) only works unecrypted at the moment).
+
 
 ## Repository urls
 
@@ -8,11 +11,18 @@ This has the additional effect that GH pages in repositories under MDAnalysis wi
 
 ## Subdomains 
 
+Since using Cloudflare for DNS, subdomain forwarding is inconsistent: it works for unencrypted URLs but fails for encrypted (SSL) URLs. This is likely because it uses GoDaddy infrastructure that is not set up to accept https requests.
+
+We can use Cloudlflare [Pagerules redirecting](https://blog.cloudflare.com/introducing-pagerules-url-forwarding/) but on the free plan we only have 3 free rules available.
+----
+
 As issue [#2](https://github.com/MDAnalysis/MDAnalysis.github.io/issues/2) points out, we can also do subdomain forwarding to make it easier to get to the various components of the project. The following list is the full list of forwarded domains:
 
 At the moment:
 
 ### Existing subdomain forwards
+
+**NOTE**: Only **http** will forward, SSL-encrypted https will hang (with the exception of https://www.mdanalysis.org)
 
 subdomain    | url |   target | target url | real host
 ------------------ | --- | --------- | ------------ | ----------
@@ -27,9 +37,9 @@ devdocs | http://devdocs.mdanalysis.org |  [develop branch docs](http://www.mdan
 help | https://help.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
 users | https://users.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
 discussion | https://discussion.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `http://groups.google.com/group/mdnalysis-discussion`  | Google
-www | http://www.mdanalysis.org | home page | `http://mdanalysis.github.io` | GitHub
+www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub
 
-And of course, http://mdanalysis.org and http://www.mdanalysis.org are the MDAnalysis GitHub pages.
+And of course, https://mdanalysis.org and https://www.mdanalysis.org are the MDAnalysis GitHub pages.
 
 ### Using subdomains
 One can link to a wiki page like https://github.com/MDAnalysis/mdanalysis/wiki/Install as http://wiki.mdanalysis.org/Install
