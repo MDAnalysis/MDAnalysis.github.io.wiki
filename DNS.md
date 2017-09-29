@@ -14,6 +14,7 @@ This has the additional effect that GH pages in repositories under MDAnalysis wi
 Since using Cloudflare for DNS, subdomain forwarding is inconsistent: it works for unencrypted URLs but fails for encrypted (SSL) URLs. This is likely because it uses GoDaddy infrastructure that is not set up to accept https requests.
 
 We can use Cloudlflare [Pagerules redirecting](https://blog.cloudflare.com/introducing-pagerules-url-forwarding/) but on the free plan we only have 3 free rules available.
+
 ----
 
 As issue [#2](https://github.com/MDAnalysis/MDAnalysis.github.io/issues/2) points out, we can also do subdomain forwarding to make it easier to get to the various components of the project. The following list is the full list of forwarded domains:
