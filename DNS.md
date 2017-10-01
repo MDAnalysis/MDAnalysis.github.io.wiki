@@ -23,7 +23,11 @@ At the moment:
 
 ### Existing subdomain forwards
 
-**NOTE**: Only **http** will forward, SSL-encrypted https will hang (with the exception of https://www.mdanalysis.org)
+**NOTE**: Only **http** will forward, SSL-encrypted https will hang with the exception of 
+* https://www.mdanalysis.org
+* https://mdanalysis.org
+* https://docs.mdanalysis.org
+(We forward everything to either external SSL-encrypted sites or to SSL-encrypted https://www.mdanalysis.org/ so only the first request to e.g., http://blog.mdanalysis.org is un-encrypted, all later one are to https://www.mdanalysis.org/blog.)
 
 subdomain    | url |   target | target url | real host
 ------------------ | --- | --------- | ------------ | ----------
