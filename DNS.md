@@ -1,8 +1,11 @@
-We have our own domain **mdanalysis.org** (registered with [GoDaddy](https://sso.godaddy.com); [@orbeckst](https://github.com/orbeckst) is responsible for paying and administrating the domain). We set up [a custom domain with GitHub pages](https://help.github.com/articles/setting-up-a-custom-domain-with-github-pages/) so that our website is hosted as GH pages but appears under our domain, specifically as http://www.mdanalysis.org and http://mdanalysis.org.
+We have our own domain **mdanalysis.org** (registered with [GoDaddy](https://sso.godaddy.com); [@orbeckst](https://github.com/orbeckst) is responsible for paying and administrating the domain). We set up [a custom domain with GitHub pages](https://help.github.com/articles/setting-up-a-custom-domain-with-github-pages/) so that our website is hosted as GH pages but appears under our domain, specifically as https://www.mdanalysis.org and https://mdanalysis.org. We use [CloudFlare](https://www.cloudflare.com/) to secure the website and to improve performance ([@orbeckst](https://github.com/orbeckst) registered the account).
 
+## Security on CloudFlare
 The *nameservers* are under [Cloudflare](https://www.cloudflare.com/)'s control (since 2017-09-28) so that we get a free SSL certificate and can have website and docs appear under SSL, i.e., https://mdanalysis.org (following the instructions from gsempe [Build a fast, secured and free static site in less than 3 hours](https://fillmem.com/post/fast-secured-and-free-static-site/)). [DNSSEC](https://support.cloudflare.com/hc/en-us/articles/209641907-How-does-DNSSEC-work-) was also enabled (by following the Cloudflare instructions for [How to add a DS record to GoDaddy](https://support.cloudflare.com/hc/en-us/articles/213586148)).
 
 SSL is not enforced (and in fact, the previously established [subdomain forwarding](#subdomains) only works unecrypted at the moment).
+
+There are other implications due to using CloudFlare: CloudFlare acts as reverse proxy and *all* traffic to our sites is routed through their network (which likely screws up analytics unless one [restores original visitor IPs](https://support.cloudflare.com/hc/en-us/sections/200805497-Restoring-Visitor-IPs)). It provides caching and even static cache pages when the downstream resources are not accessible. It also provides some firewalling and protection against DDoS attacks (although this is not really our concern because we do not host any of our servers ourselves).  
 
 
 ## Repository urls
@@ -32,7 +35,7 @@ At the moment:
 subdomain    | url |   target | target url | real host
 ------------------ | --- | --------- | ------------ | ----------
 blog | http://blog.mdanalysis.org | [blog](http://www.mdanalysis.org/blog) | `http://www.mdanalysis.org/blog` | GitHub
-docs | http://docs.mdanalysis.org | [release docs](http://mdanalysis.org/docs/) | `http://mdanalysis.org/docs/` | GitHub
+docs | https://docs.mdanalysis.org | [release docs](https://www.mdanalysis.org/docs/) | `https://www.mdanalysis.org/docs/` | GitHub (CloudFlare PageRule)
 wiki | http://wiki.mdanalysis.org | [wiki](https://github.com/MDAnalysis/mdanalysis/wiki) | `https://github.com/MDAnalysis/mdanalysis/wiki` | GitHub
 issues |  http://issues.mdanalysis.org | [issue tracker](https://github.com/MDAnalysis/mdanalysis/issues)  | `https://github.com/MDAnalysis/mdanalysis/issues` | GitHub
 source | http://source.mdanalysis.org | [GitHub repository](https://github.com/MDAnalysis/mdanalysis) | `https://github.com/MDAnalysis/mdanalysis`| GitHub
@@ -42,7 +45,8 @@ devdocs | http://devdocs.mdanalysis.org |  [develop branch docs](http://www.mdan
 help | https://help.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
 users | https://users.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
 discussion | https://discussion.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `http://groups.google.com/group/mdnalysis-discussion`  | Google
-www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub
+www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
+    | https://mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
 
 And of course, https://mdanalysis.org and https://www.mdanalysis.org are the MDAnalysis GitHub pages.
 
