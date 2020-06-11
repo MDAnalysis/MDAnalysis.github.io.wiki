@@ -30,25 +30,25 @@ At the moment:
 * https://www.mdanalysis.org
 * https://mdanalysis.org
 * https://docs.mdanalysis.org
-(We forward everything to either external SSL-encrypted sites or to SSL-encrypted https://www.mdanalysis.org/ so only the first request to e.g., http://blog.mdanalysis.org is un-encrypted, all later one are to https://www.mdanalysis.org/blog.)
+(We forward everything to either external SSL-encrypted sites or to SSL-encrypted https://www.mdanalysis.org/ so only the first request to e.g., http://wiki.mdanalysis.org is un-encrypted, all later one are to https://www.mdanalysis.org/blog.)
 
 subdomain    | url |   target | target url | real host
 ------------------ | --- | --------- | ------------ | ----------
-blog | http://blog.mdanalysis.org | [blog](http://www.mdanalysis.org/blog) | `http://www.mdanalysis.org/blog` | GitHub
+~blog~ | http://blog.mdanalysis.org | [blog](http://www.mdanalysis.org/blog) | `http://www.mdanalysis.org/blog` | GitHub (deleted)
 docs | https://docs.mdanalysis.org | [release docs](https://www.mdanalysis.org/docs/) | `https://www.mdanalysis.org/docs/` | GitHub (CloudFlare PageRule)
-wiki | http://wiki.mdanalysis.org | [wiki](https://github.com/MDAnalysis/mdanalysis/wiki) | `https://github.com/MDAnalysis/mdanalysis/wiki` | GitHub
+~wiki~ | http://wiki.mdanalysis.org | [wiki](https://github.com/MDAnalysis/mdanalysis/wiki) | `https://github.com/MDAnalysis/mdanalysis/wiki` | GitHub
 issues |  http://issues.mdanalysis.org | [issue tracker](https://github.com/MDAnalysis/mdanalysis/issues)  | `https://github.com/MDAnalysis/mdanalysis/issues` | GitHub
 source | http://source.mdanalysis.org | [GitHub repository](https://github.com/MDAnalysis/mdanalysis) | `https://github.com/MDAnalysis/mdanalysis`| GitHub
 download | http://download.mdanalysis.org | [download page](https://pypi.python.org/pypi/MDAnalysis) | `https://pypi.python.org/pypi/MDAnalysis` |  PyPi
 developers | http://developers.mdanalysis.org | [developer mailing list](https://groups.google.com/group/mdnalysis-devel) | `https://groups.google.com/group/mdnalysis-devel` | Google
-devdocs | http://devdocs.mdanalysis.org |  [develop branch docs](http://www.mdanalysis.org/mdanalysis/package/doc/html/) | `http://www.mdanalysis.org/mdanalysis/package/doc/html/` | GitHub
+~devdocs~ | http://devdocs.mdanalysis.org |  [develop branch docs](http://www.mdanalysis.org/mdanalysis/package/doc/html/) | `http://www.mdanalysis.org/mdanalysis/package/doc/html/` | GitHub (deleted)
 help | https://help.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
-users | https://users.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
-discussion | https://discussion.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `http://groups.google.com/group/mdnalysis-discussion`  | Google
+users | http://users.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
+discussion | http://discussion.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `http://groups.google.com/group/mdnalysis-discussion`  | Google
 www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
     | https://mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
 
-And of course, https://mdanalysis.org and https://www.mdanalysis.org are the MDAnalysis GitHub pages.
+And of course, https://mdanalysis.org and https://www.mdanalysis.org are the MDAnalysis GitHub-Pages.
 
 ### Using subdomains
 One can link to a wiki page like https://github.com/MDAnalysis/mdanalysis/wiki/Install as http://wiki.mdanalysis.org/Install
