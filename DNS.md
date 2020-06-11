@@ -45,7 +45,7 @@ developers | http://developers.mdanalysis.org | [developer mailing list](https:/
 help | https://help.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
 users | http://users.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
 discussion | http://discussion.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `http://groups.google.com/group/mdnalysis-discussion`  | Google
-workshop | https://workshop.mdanalysis.org | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) | https://www.mdanalysis.org/WorkshopHackathon2018/ | GitHub (CloudFlare page rule)
+workshop | https://workshop.mdanalysis.org | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) | `https://www.mdanalysis.org/WorkshopHackathon2018/` | GitHub (CloudFlare page rule)
 www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
     | https://mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
 
