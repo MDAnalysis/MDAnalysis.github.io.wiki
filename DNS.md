@@ -16,7 +16,7 @@ This has the additional effect that GH pages in repositories under MDAnalysis wi
 
 We can use Cloudlflare [Pagerules redirecting](https://blog.cloudflare.com/introducing-pagerules-url-forwarding/) to forward a subdomain to a specific directory. For example, https://docs.mdanalysis.org forwards to https://www.mdanalysis.org/docs.
 
-However, on the free plan we only have 3 free rules available. Only t
+However, on the free plan we only have 3 free rules available. (+5 rules is $5/month!)
 
 
 ### Existing subdomain forwards
