@@ -14,46 +14,22 @@ This has the additional effect that GH pages in repositories under MDAnalysis wi
 
 ## Subdomains 
 
-Since using Cloudflare for DNS, subdomain forwarding is inconsistent: it works for unencrypted URLs but fails for encrypted (SSL) URLs. This is likely because it uses GoDaddy infrastructure that is not set up to accept https requests.
+We can use Cloudlflare [Pagerules redirecting](https://blog.cloudflare.com/introducing-pagerules-url-forwarding/) to forward a subdomain to a specific directory. For example, https://docs.mdanalysis.org forwards to https://www.mdanalysis.org/docs.
 
-We can use Cloudlflare [Pagerules redirecting](https://blog.cloudflare.com/introducing-pagerules-url-forwarding/) but on the free plan we only have 3 free rules available.
+However, on the free plan we only have 3 free rules available. Only t
 
-----
-
-As issue [#2](https://github.com/MDAnalysis/MDAnalysis.github.io/issues/2) points out, we can also do subdomain forwarding to make it easier to get to the various components of the project. The following list is the full list of forwarded domains:
-
-At the moment:
 
 ### Existing subdomain forwards
 
-**NOTE**: Only **http** will forward, SSL-encrypted https will hang with the exception of 
-* https://www.mdanalysis.org
-* https://mdanalysis.org
-* https://docs.mdanalysis.org
-(We forward everything to either external SSL-encrypted sites or to SSL-encrypted https://www.mdanalysis.org/ so only the first request to e.g., http://wiki.mdanalysis.org is un-encrypted, all later one are to https://www.mdanalysis.org/blog.)
 
 subdomain    | url |   target | target url | real host
 ------------------ | --- | --------- | ------------ | ----------
-~blog~ | http://blog.mdanalysis.org | [blog](http://www.mdanalysis.org/blog) | `http://www.mdanalysis.org/blog` | GitHub (deleted)
 docs | https://docs.mdanalysis.org | [release docs](https://www.mdanalysis.org/docs/) | `https://www.mdanalysis.org/docs/` | GitHub (CloudFlare PageRule)
-~wiki~ | http://wiki.mdanalysis.org | [wiki](https://github.com/MDAnalysis/mdanalysis/wiki) | `https://github.com/MDAnalysis/mdanalysis/wiki` | GitHub
-issues |  http://issues.mdanalysis.org | [issue tracker](https://github.com/MDAnalysis/mdanalysis/issues)  | `https://github.com/MDAnalysis/mdanalysis/issues` | GitHub
-source | http://source.mdanalysis.org | [GitHub repository](https://github.com/MDAnalysis/mdanalysis) | `https://github.com/MDAnalysis/mdanalysis`| GitHub
-download | http://download.mdanalysis.org | [download page](https://pypi.python.org/pypi/MDAnalysis) | `https://pypi.python.org/pypi/MDAnalysis` |  PyPi
-developers | http://developers.mdanalysis.org | [developer mailing list](https://groups.google.com/group/mdnalysis-devel) | `https://groups.google.com/group/mdnalysis-devel` | Google
-~devdocs~ | http://devdocs.mdanalysis.org |  [develop branch docs](http://www.mdanalysis.org/mdanalysis/package/doc/html/) | `http://www.mdanalysis.org/mdanalysis/package/doc/html/` | GitHub (deleted)
-help | https://help.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
-users | http://users.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `https://groups.google.com/group/mdnalysis-discussion`  | Google
-discussion | http://discussion.mdanalysis.org | [user discussion mailing list](https://groups.google.com/group/mdnalysis-discussion) | `http://groups.google.com/group/mdnalysis-discussion`  | Google
 workshop | https://workshop.mdanalysis.org | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) | `https://www.mdanalysis.org/WorkshopHackathon2018/` | GitHub (CloudFlare page rule)
-www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
+www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CNAME)
     | https://mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
 
 And of course, https://mdanalysis.org and https://www.mdanalysis.org are the MDAnalysis GitHub-Pages.
-
-### Using subdomains
-One can link to a wiki page like https://github.com/MDAnalysis/mdanalysis/wiki/Install as http://wiki.mdanalysis.org/Install
-
 
 
 
