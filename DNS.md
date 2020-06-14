@@ -29,7 +29,7 @@ As of June 14 2020, however, we moved these subdirectories to subdomains and add
 | docs.mdanalysis.org/$version      | mdanalysis | Docs for all versions of MDAnalysis    |
 | userguide.mdanalysis.org/$version | UserGuide  | User guide                             |
 
-GitHub's existing <organisation_name>/<repo_name> URL framework means that mdanalysis.org/mdanalysis redirects to docs.mdanalysis.org, and likewise for the user guide. However, the most sensible destination for docs.mdanalysis.org/ is to redirect to docs.mdanalysis.org/latest (i.e. the latest release). This poses a problem for the legacy urls of mdanalysis.org/docs and mdanalysis.org/mdanalysis; mdanalysis.org/docs no longer needs to exist, and mdanalysis.org/mdanalysis will redirect to the latest release docs via docs.mdanalysis.org/
+GitHub's existing <organisation_name>/<repo_name> URL framework means that https://mdanalysis.org/mdanalysis redirects to https://docs.mdanalysis.org, and likewise for the user guide. However, the most sensible destination for https://docs.mdanalysis.org/ is to redirect to https://docs.mdanalysis.org/latest (i.e. the latest release). This poses a problem for the legacy urls of https://mdanalysis.org/docs and https://mdanalysis.org/mdanalysis; https://mdanalysis.org/docs no longer needs to exist, and https://mdanalysis.org/mdanalysis will redirect to the latest release docs via https://docs.mdanalysis.org/ .
 
 We can use Cloudflare [Pagerules redirecting](https://blog.cloudflare.com/introducing-pagerules-url-forwarding/) to forward a specific subdirectory to a specific subdomain, and vice versa. For example, https://docs.mdanalysis.org used to forward to https://www.mdanalysis.org/docs. 
 
