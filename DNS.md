@@ -48,9 +48,16 @@ www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | 
 
 And of course, https://mdanalysis.org and https://www.mdanalysis.org are the MDAnalysis GitHub-Pages.
 
+## Other ways to redirect
 
+As mentioned above, it would be convenient for https://docs.mdanalysis.org to redirect to https://docs.mdanalysis.org/latest . We could do this with a PageRule; it is likely much cheaper to keep an index.html in the mdanalysis repo (gh-pages branch) that consists of:
 
+```html
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Redirecting to https://docs.mdanalysis.org/latest
+<meta http-equiv="refresh" content="0; URL=https://docs.mdanalysis.org/latest">
+<link rel="canonical" href="https://docs.mdanalysis.org/latest">
+```
 
-
-
-
+We can apply this to other URLs as well; e.g. this main website can keep docs.html and mdanalysis.html stubs that perform similar redirects.
