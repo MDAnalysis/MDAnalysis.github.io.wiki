@@ -10,11 +10,28 @@ There are other implications due to using CloudFlare: CloudFlare acts as reverse
 
 ## Repository urls
 
-This has the additional effect that GH pages in repositories under MDAnalysis will also show up under our domain, for instance http://www.mdanalysis.org/mdanalysis/packages/doc/html is the developer documentation. Similarly, any tool that has its own repo (such as RotamerConvolveMD) can also have it's own docs such as http://www.mdanalysis.org/RotamerConvolveMD (one just has to craft the gh-pages branch carefully so that the index.html file appears at the top of the repo).
+This has the additional effect that GH pages in repositories under MDAnalysis will also show up under our domain. Any tool that has its own repo (such as RotamerConvolveMD) can also have it's own docs such as http://www.mdanalysis.org/RotamerConvolveMD (one just has to craft the gh-pages branch carefully so that the index.html file appears at the top of the repo).
 
-## Subdomains 
+## Subdomains and subdirectories
 
-We can use Cloudlflare [Pagerules redirecting](https://blog.cloudflare.com/introducing-pagerules-url-forwarding/) to forward a subdomain to a specific directory. For example, https://docs.mdanalysis.org forwards to https://www.mdanalysis.org/docs.
+MDAnalysis used to have its documentation at three URLs:
+
+| URL                       | Repo name  | Description                               |
+|---------------------------|------------|-------------------------------------------|
+| mdanalysis.org/docs       | docs       | Docs for the latest release of MDAnalysis |
+| mdanalysis.org/mdanalysis | mdanalysis | Docs for the dev version of MDAnalysis    |
+| mdanalysis.org/UserGuide  | UserGuide  | User guide                                |
+
+As of June 14 2020, however, we moved these subdirectories to subdomains and added versioning, removing the need for the docs repo:
+
+| URL                               | Repo name  | Description                            |
+|-----------------------------------|------------|----------------------------------------|
+| docs.mdanalysis.org/$version      | mdanalysis | Docs for all versions of MDAnalysis    |
+| userguide.mdanalysis.org/$version | UserGuide  | User guide                             |
+
+GitHub's existing <organisation_name>/<repo_name> URL framework means that mdanalysis.org/mdanalysis redirects to docs.mdanalysis.org, and likewise for the user guide. However, the most sensible destination for docs.mdanalysis.org/ is to redirect to docs.mdanalysis.org/latest (i.e. the latest release). This poses a problem for the legacy urls of mdanalysis.org/docs and mdanalysis.org/mdanalysis; mdanalysis.org/docs no longer needs to exist, and mdanalysis.org/mdanalysis will redirect to the latest release docs via docs.mdanalysis.org/
+
+We can use Cloudflare [Pagerules redirecting](https://blog.cloudflare.com/introducing-pagerules-url-forwarding/) to forward a specific subdirectory to a specific subdomain, and vice versa. For example, https://docs.mdanalysis.org used to forward to https://www.mdanalysis.org/docs. 
 
 However, on the free plan we only have 3 free rules available. (+5 rules is $5/month!)
 
@@ -24,7 +41,7 @@ However, on the free plan we only have 3 free rules available. (+5 rules is $5/m
 
 subdomain    | url |   target | target url | real host
 ------------------ | --- | --------- | ------------ | ----------
-docs | https://docs.mdanalysis.org | [release docs](https://www.mdanalysis.org/docs/) | `https://www.mdanalysis.org/docs/` | GitHub (CloudFlare PageRule)
+docs (currently off) | https://docs.mdanalysis.org | [release docs](https://www.mdanalysis.org/docs/) | `https://www.mdanalysis.org/docs/` | GitHub (CloudFlare PageRule)
 workshop | https://workshop.mdanalysis.org | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) | `https://www.mdanalysis.org/WorkshopHackathon2018/` | GitHub (CloudFlare page rule)
 www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CNAME)
 ``    | https://mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
