@@ -4,6 +4,7 @@ The [MDAnalysis web pages](http://www.mdanalysis.org) were set up after the move
 
 * [Web development](Web-development)
 * [DNS](DNS)
+* [Search](Search)
 
 The [old Google Code website](Old-Google-Code-website) is still online but is read-only and is not being updated anymore.
 
