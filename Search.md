@@ -1,5 +1,4 @@
-The search functionality is provided by algolia and is known as [algolia DocSearch](https://community.algolia.com/docsearch/)
-
+The search functionality is provided by algolia and is known as [algolia DocSearch](https://docsearch.algolia.com/)
 ## Relevant issues
 For details, look through the issue comments
 
