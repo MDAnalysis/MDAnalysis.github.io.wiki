@@ -9,3 +9,5 @@ For details, look through the issue comments
 ## Configuration
 
 To change the configuration, make a PR against https://github.com/algolia/docsearch-configs/blob/master/configs/mdanalysis.json
+
+The syntax is explained at https://docsearch.algolia.com/docs/config-file/
