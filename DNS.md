@@ -40,7 +40,7 @@ However, on the free plan we only have 3 free rules available. (+5 rules is $5/m
 
 subdomain    | url |   target | target url | real host
 ------------------ | --- | --------- | ------------ | ----------
-docs | https://docs.mdanalysis.org/documentation_pages/* | [dev docs](https://docs.mdanalysis.org/2.0.0-dev0/documentation_pages/*) | `https://docs.mdanalysis.org/2.0.0-dev0/documentation_pages` | GitHub (CloudFlare PageRule) (added June 2020 because Google is still returning old mdanalysis.org/mdanalysis links that don't redirect properly)
+docs | https://www.mdanalysis.org/docs/* | [release docs](https://docs.mdanalysis.org/latest) | `https://docs.mdanalysis.org/1.0.0/*` | GitHub (CloudFlare PageRule) (added October 2020 to remove the need for the docs repository. **note** 1.0.0 is hardcoded into the PageRule to avoid multiple redirects)
 workshop | https://workshop.mdanalysis.org | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) | `https://www.mdanalysis.org/WorkshopHackathon2018/` | GitHub (CloudFlare page rule)
 www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CNAME)
 ``    | https://mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
