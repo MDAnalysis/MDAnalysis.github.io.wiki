@@ -43,13 +43,16 @@ GitHub's existing <organisation_name>/<repo_name> URL framework means that https
 
 We can use Cloudflare [Pagerules redirecting](https://blog.cloudflare.com/introducing-pagerules-url-forwarding/) to forward a specific subdirectory to a specific subdomain, and vice versa. For example, https://docs.mdanalysis.org used to forward to https://www.mdanalysis.org/docs. 
 
-However, on the free plan we only have 3 free rules available. (+5 rules is $5/month!)
+However, on the free plan we only have 3 free rules available. (+5 rules is $5/month!) Therefore, we use the Pagerules wisely:
+- One is needed to maintain the legacy URL https://www.mdanalysis.org/docs/ to always point to the latest release docs.
+- One is needed to make the apex domain URL https://mdanalysis.org work.
+- The last free Pagerule can be used as needed (e.g. for temporary nice workshop URLs).
 
 
 subdomain    | url |   target | target url | real host
 ------------------ | --- | --------- | ------------ | ----------
-docs | https://www.mdanalysis.org/docs/* | [release docs](https://docs.mdanalysis.org/latest) | `https://docs.mdanalysis.org/1.0.0/*` | GitHub (CloudFlare PageRule) (added October 2020 to remove the need for the docs repository. **note** 1.0.0 is hardcoded into the PageRule to avoid multiple redirects)
-workshop | https://workshop.mdanalysis.org | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) | `https://www.mdanalysis.org/WorkshopHackathon2018/` | GitHub (CloudFlare page rule) **can be removed**
+docs | https://www.mdanalysis.org/docs/* | [release docs](https://docs.mdanalysis.org/latest) | `https://docs.mdanalysis.org/1.0.0/*` | GitHub (CloudFlare PageRule) (added October 2020 to remove the need for the docs repository. **note** 1.0.0 is hardcoded into the PageRule to avoid multiple redirects; **must be manually updated for new releases**)
+workshop | https://workshop.mdanalysis.org | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) | `https://www.mdanalysis.org/WorkshopHackathon2018/` | GitHub (CloudFlare page rule) **can be removed/reused as needed**
 www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CNAME)
 ` `   | https://mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
 
