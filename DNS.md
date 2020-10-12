@@ -13,43 +13,51 @@ This has the additional effect that GH pages in repositories under MDAnalysis wi
 
 ## Subdomains and subdirectories
 
-MDAnalysis used to have its documentation at three URLs:
+MDAnalysis has its documentation at two URLs (as of June 14 2020):
 
 | URL                       | Repo name  | Description                               |
 |---------------------------|------------|-------------------------------------------|
-| mdanalysis.org/docs       | docs       | Docs for the latest release of MDAnalysis |
-| mdanalysis.org/mdanalysis | mdanalysis | Docs for the dev version of MDAnalysis    |
-| mdanalysis.org/UserGuide  | UserGuide  | User guide                                |
+| [docs.mdanalysis.org](https://docs.mdanalysis.org)       | mdanalysis      | Docs for _all_ releases of MDAnalysis (default: stable) |
+| [userguide.mdanalysis.org](https://userguide.mdanalysis.org)  | UserGuide  | User guide (default: stable)                  |
 
-As of June 14 2020, however, we moved these subdirectories to subdomains. With doc versioning, the URLs should look like this:
+These used to be subdirectories (e.g., mdanalysis.org/docs but we moved them to subdomains). With doc versioning, the URLs look like this:
 
 | URL                               | Repo name  | Description                            |
 |-----------------------------------|------------|----------------------------------------|
 | docs.mdanalysis.org/$version      | mdanalysis | Docs for all versions of MDAnalysis    |
 | userguide.mdanalysis.org/$version | UserGuide  | User guide                             |
 
+There also exist specific redirects 
+| URL                               | Repo name  | Description                            |
+|-----------------------------------|------------|----------------------------------------|
+| [docs.mdanalysis.org/dev](https://docs.mdanalysis.org/dev) | mdanalysis | Docs for the latest **development** version of MDAnalysis    |
+| [docs.mdanalysis.org/stable](https://docs.mdanalysis.org/stable) | mdanalysis | Docs for the latest **stable release** version of MDAnalysis    |
+| [docs.mdanalysis.org/latest](https://docs.mdanalysis.org/latest) | mdanalysis | same as **stable**    |
+
 GitHub's existing <organisation_name>/<repo_name> URL framework means that https://mdanalysis.org/mdanalysis redirects to https://docs.mdanalysis.org, and likewise for the user guide. However, the most sensible destination for https://docs.mdanalysis.org/ is to redirect to https://docs.mdanalysis.org/latest (i.e. the latest release). This poses a problem for the legacy urls of https://mdanalysis.org/docs and https://mdanalysis.org/mdanalysis; https://mdanalysis.org/docs no longer needs to exist if we implement versioned documentation, and https://mdanalysis.org/mdanalysis will redirect to the latest release docs via https://docs.mdanalysis.org/ .
+
+
+
+
+### Existing subdomain forwards (Cloudflare Pagerules)
 
 We can use Cloudflare [Pagerules redirecting](https://blog.cloudflare.com/introducing-pagerules-url-forwarding/) to forward a specific subdirectory to a specific subdomain, and vice versa. For example, https://docs.mdanalysis.org used to forward to https://www.mdanalysis.org/docs. 
 
 However, on the free plan we only have 3 free rules available. (+5 rules is $5/month!)
 
 
-### Existing subdomain forwards
-
-
 subdomain    | url |   target | target url | real host
 ------------------ | --- | --------- | ------------ | ----------
 docs | https://www.mdanalysis.org/docs/* | [release docs](https://docs.mdanalysis.org/latest) | `https://docs.mdanalysis.org/1.0.0/*` | GitHub (CloudFlare PageRule) (added October 2020 to remove the need for the docs repository. **note** 1.0.0 is hardcoded into the PageRule to avoid multiple redirects)
-workshop | https://workshop.mdanalysis.org | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) | `https://www.mdanalysis.org/WorkshopHackathon2018/` | GitHub (CloudFlare page rule)
+workshop | https://workshop.mdanalysis.org | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) | `https://www.mdanalysis.org/WorkshopHackathon2018/` | GitHub (CloudFlare page rule) **can be removed**
 www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CNAME)
-``    | https://mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
+` `   | https://mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
 
 And of course, https://mdanalysis.org and https://www.mdanalysis.org are the MDAnalysis GitHub-Pages.
 
 ## Other ways to redirect
 
-As mentioned above, it would be convenient for https://docs.mdanalysis.org to redirect to https://docs.mdanalysis.org/latest . We could do this with a PageRule; it is likely much cheaper to keep an index.html in the mdanalysis repo (gh-pages branch) that consists of:
+As mentioned above, it would be convenient for https://docs.mdanalysis.org to redirect to https://docs.mdanalysis.org/latest . We could do this with a PageRule but it is likely much cheaper to keep an index.html in the mdanalysis repo (gh-pages branch) that consists of:
 
 ```html
 <!DOCTYPE html>
