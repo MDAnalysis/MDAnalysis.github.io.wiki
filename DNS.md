@@ -49,14 +49,13 @@ However, on the free plan we only have 3 free rules available. (+5 rules is $5/m
 - The last free Pagerule can be used as needed (e.g. for temporary nice workshop URLs).
 
 
-subdomain    | url |   target | target url | real host
------------------- | --- | --------- | ------------ | ----------
-docs | https://www.mdanalysis.org/docs/* | [release docs](https://docs.mdanalysis.org/latest) | `https://docs.mdanalysis.org/1.0.0/*` | GitHub (CloudFlare PageRule) (added October 2020 to remove the need for the docs repository. **note** 1.0.0 is hardcoded into the PageRule to avoid multiple redirects; **must be manually updated for new releases**)
-workshop | https://workshop.mdanalysis.org | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) | `https://www.mdanalysis.org/WorkshopHackathon2018/` | GitHub (CloudFlare page rule) **can be removed/reused as needed**
-www | https://www.mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CNAME)
-` `   | https://mdanalysis.org | home page | `https://mdanalysis.github.io` | GitHub (CloudFlare page rule)
+subdomain    | url |   target url | notes for the Pagerule/Forward
+------------------ | --- |  ------------ | ----------
+docs | https://www.mdanalysis.org/docs/* | `https://docs.mdanalysis.org/1.0.0/*` | [release docs](https://docs.mdanalysis.org/latest): GitHub (CloudFlare PageRule) (added October 2020 to remove the need for the docs repository. **note** 1.0.0 is hardcoded into the PageRule to avoid multiple redirects; **must be manually updated for new releases**)
+` `   | https://mdanalysis.org | `https://mdanalysis.github.io` | home page: GitHub (CloudFlare page rule)
+workshop | https://workshop.mdanalysis.org | `https://www.mdanalysis.org/WorkshopHackathon2018/` | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) : GitHub (CloudFlare page rule) **can be removed/reused as needed**
+www | https://www.mdanalysis.org | `https://mdanalysis.github.io` | home page: GitHub (CNAME) (works automatically with the `CNAME` file)
 
-And of course, https://mdanalysis.org and https://www.mdanalysis.org are the MDAnalysis GitHub-Pages.
 
 ## Other ways to redirect
 
