@@ -27,14 +27,14 @@ These used to be subdirectories (e.g., mdanalysis.org/docs but we moved them to 
 | docs.mdanalysis.org/$version      | mdanalysis | Docs for all versions of MDAnalysis    |
 | userguide.mdanalysis.org/$version | UserGuide  | User guide                             |
 
-There also exist specific redirects 
+There also exist specific copies and redirects 
 | URL                               | Repo name  | Description                            |
 |-----------------------------------|------------|----------------------------------------|
 | [docs.mdanalysis.org/dev](https://docs.mdanalysis.org/dev) | mdanalysis | Docs for the latest **development** version of MDAnalysis    |
-| [docs.mdanalysis.org/stable](https://docs.mdanalysis.org/stable) | mdanalysis | Docs for the latest **stable release** version of MDAnalysis    |
-| [docs.mdanalysis.org/latest](https://docs.mdanalysis.org/latest) | mdanalysis | same as **stable**    |
+| [docs.mdanalysis.org/stable](https://docs.mdanalysis.org/stable) | mdanalysis | Copy of docs for the latest **stable release** version of MDAnalysis    |
+| [docs.mdanalysis.org/latest](https://docs.mdanalysis.org/latest) | mdanalysis | This **redirects** (is not a copy) to the most recent release    |
 
-GitHub's existing <organisation_name>/<repo_name> URL framework means that https://mdanalysis.org/mdanalysis redirects to https://docs.mdanalysis.org, and likewise for the user guide. However, the most sensible destination for https://docs.mdanalysis.org/ is to redirect to https://docs.mdanalysis.org/latest (i.e. the latest release). This poses a problem for the legacy urls of https://mdanalysis.org/docs and https://mdanalysis.org/mdanalysis; https://mdanalysis.org/docs no longer needs to exist if we implement versioned documentation, and https://mdanalysis.org/mdanalysis will redirect to the latest release docs via https://docs.mdanalysis.org/ .
+GitHub's existing <organisation_name>/<repo_name> URL framework means that https://mdanalysis.org/mdanalysis redirects to https://docs.mdanalysis.org, and likewise for the user guide. However, the most sensible destination for https://docs.mdanalysis.org/ is to redirect to https://docs.mdanalysis.org/stable (i.e. the latest release). This poses a problem for the legacy urls of https://mdanalysis.org/docs and https://mdanalysis.org/mdanalysis; https://mdanalysis.org/docs no longer needs to exist if we implement versioned documentation, and https://mdanalysis.org/mdanalysis will redirect to the latest release docs via https://docs.mdanalysis.org/ .
 
 
 
@@ -51,7 +51,7 @@ However, on the free plan we only have 3 free rules available. (+5 rules is $5/m
 
 subdomain    | url |   target url | notes for the Pagerule/Forward
 ------------------ | --- |  ------------ | ----------
-docs | https://www.mdanalysis.org/docs/* | `https://docs.mdanalysis.org/1.0.0/*` | [release docs](https://docs.mdanalysis.org/latest): GitHub (CloudFlare PageRule) (added October 2020 to remove the need for the docs repository. **note** 1.0.0 is hardcoded into the PageRule to avoid multiple redirects; **must be manually updated for new releases**)
+docs | https://www.mdanalysis.org/docs/* | `https://docs.mdanalysis.org/stable/*` | [release docs](https://docs.mdanalysis.org/latest): GitHub (CloudFlare PageRule) (added October 2020 to remove the need for the docs repository.)
 ` `   | https://mdanalysis.org | `https://mdanalysis.github.io` | home page: GitHub (CloudFlare page rule)
 workshop | https://workshop.mdanalysis.org | `https://www.mdanalysis.org/WorkshopHackathon2018/` | [Workshop/Hackathon 2018](https://www.mdanalysis.org/WorkshopHackathon2018/) : GitHub (CloudFlare page rule) **can be removed/reused as needed**
 www | https://www.mdanalysis.org | `https://mdanalysis.github.io` | home page: GitHub (CNAME) (works automatically with the `CNAME` file)
@@ -59,14 +59,14 @@ www | https://www.mdanalysis.org | `https://mdanalysis.github.io` | home page: G
 
 ## Other ways to redirect
 
-As mentioned above, it would be convenient for https://docs.mdanalysis.org to redirect to https://docs.mdanalysis.org/latest . We could do this with a PageRule but it is likely much cheaper to keep an index.html in the mdanalysis repo (gh-pages branch) that consists of:
+As mentioned above, it would be convenient for https://docs.mdanalysis.org to redirect to https://docs.mdanalysis.org/stable . We currently do this with a PageRule but it is likely much cheaper to keep an index.html in the mdanalysis repo (gh-pages branch) that consists of:
 
 ```html
 <!DOCTYPE html>
 <meta charset="utf-8">
-<title>Redirecting to https://docs.mdanalysis.org/latest
-<meta http-equiv="refresh" content="0; URL=https://docs.mdanalysis.org/latest">
-<link rel="canonical" href="https://docs.mdanalysis.org/latest">
+<title>Redirecting to https://docs.mdanalysis.org/stable
+<meta http-equiv="refresh" content="0; URL=https://docs.mdanalysis.org/stable">
+<link rel="canonical" href="https://docs.mdanalysis.org/stable">
 ```
 
 We can apply this to other URLs as well; e.g. this main website can keep docs.html and mdanalysis.html stubs that perform similar redirects.
