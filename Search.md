@@ -12,6 +12,23 @@ To change the configuration, make a PR against https://github.com/algolia/docsea
 
 The syntax is explained at https://docsearch.algolia.com/docs/config-file/
 
+In order for anything to be indexed it must match one of the **selectors**
+- levels are mapped to heading tags
+- text is mapped to p, li, and similar tags
+- examine the produced documentation with the Firefox Web Developer Tool or similar to see which CSS elements apply to the content that should be indexed
+
+Example selectors
+```xml
+selectors": {
+    "lvl0": "[itemprop='articleBody'] > .section h1, .page h1, .post h1, .body > .section h1",
+    "lvl1": "[itemprop='articleBody'] > .section h2, .page h2, .post h2, .body > .section h2",
+    "lvl2": "[itemprop='articleBody'] > .section h3, .page h3, .post h3, .body > .section h3",
+    "lvl3": "[itemprop='articleBody'] > .section h4, .page h4, .post h4, .body > .section h4",
+    "lvl4": "[itemprop='articleBody'] > .section h5, .page h5, .post h5, .body > .section h5",
+    "text": "[itemprop='articleBody'] > .section p, .page p, .post p, .body > .section p, [itemprop='articleBody'] > .section li, .page li, .post li, .body > .section li"
+  },
+```
+
 ## Working with sitemaps
 
 * [sitemap.org protocol definition](https://www.sitemaps.org/protocol.html) (defines sitemap)
