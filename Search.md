@@ -12,6 +12,15 @@ To change the configuration, make a PR against https://github.com/algolia/docsea
 
 The syntax is explained at https://docsearch.algolia.com/docs/config-file/
 
+## Working with sitemaps
+
+* [sitemap.org protocol definition](https://www.sitemaps.org/protocol.html) (defines sitemap)
+* validators
+  * https://www.xml-sitemaps.com/validate-xml-sitemap.html 
+
+
+
+
 ## When making a PR
 
 Please:
