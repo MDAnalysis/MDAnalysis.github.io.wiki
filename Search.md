@@ -11,7 +11,7 @@ We are using the hosted search option where Algolia runs the docsearch-scraper.
 
 ### specific issues
 
-* [Experience and advice for dealing with indexing of code in software documentation?](https://discourse.algolia.com/t/experience-and-advice-for-dealing-with-indexing-of-code-in-software-documentation/8307): indexing `pre` and `code` tags? Advice: don't but you could add selectors for valuable occurences (but we cannot easily do it in sphinx-generated docs).
+* [Experience and advice for dealing with indexing of code in software documentation?](https://discourse.algolia.com/t/experience-and-advice-for-dealing-with-indexing-of-code-in-software-documentation/8307): indexing `pre` and `code` tags? [faq Advice: don't](https://docsearch.algolia.com/docs/faq#can-you-index-code-samples) but you could add selectors for valuable occurrences (but we cannot easily do it in sphinx-generated docs).
 
 ### docsearch-scraper
 One can run the scraper by oneself and then serve that index. That's also recommended for debugging. If we do this, here are links to get started:
