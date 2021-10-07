@@ -1,4 +1,10 @@
 The search functionality is provided by algolia and is known as [algolia DocSearch](https://docsearch.algolia.com/)
+
+## Documentation
+
+* [docsearch docs](https://docsearch.algolia.com/docs/what-is-docsearch)
+* [docsearch Discourse forum](https://discourse.algolia.com/tag/docsearch)
+
 ## Relevant issues
 For details, look through the issue comments
 
