@@ -5,6 +5,10 @@ The search functionality is provided by algolia and is known as [algolia DocSear
 * [docsearch docs](https://docsearch.algolia.com/docs/what-is-docsearch)
 * [docsearch Discourse forum](https://discourse.algolia.com/tag/docsearch)
 
+### specific issues
+
+* [Experience and advice for dealing with indexing of code in software documentation?](https://discourse.algolia.com/t/experience-and-advice-for-dealing-with-indexing-of-code-in-software-documentation/8307): indexing `pre` and `code` tags? Advice: don't but you could add selectors for valuable occurences (but we cannot easily do it in sphinx-generated docs).
+
 ## Relevant issues
 For details, look through the issue comments
 
