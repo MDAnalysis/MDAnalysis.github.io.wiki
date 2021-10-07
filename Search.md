@@ -5,9 +5,11 @@ The search functionality is provided by algolia and is known as [algolia DocSear
 ### Hosted search
 We are using the hosted search option where Algolia runs the docsearch-scraper.
 
-* [docsearch docs](https://docsearch.algolia.com/docs/what-is-docsearch)
+* [docsearch v2 (legacy) docs](https://docsearch.algolia.com/docs/legacy/dropdown) — we are still using v2 but they are [migrating v2 to v3](https://docsearch.algolia.com/docs/migrating-from-legacy)
+  * [FAQ v2](https://docsearch.algolia.com/docs/legacy/faq)
+* [docsearch v3 docs](https://docsearch.algolia.com/docs/what-is-docsearch)
+  * [FAQ v3](https://docsearch.algolia.com/docs/faq)
 * [docsearch Discourse forum](https://discourse.algolia.com/tag/docsearch)
-* [FAQ](https://docsearch.algolia.com/docs/faq)
 
 ### specific issues
 
