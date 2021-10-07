@@ -2,12 +2,21 @@ The search functionality is provided by algolia and is known as [algolia DocSear
 
 ## Documentation
 
+### Hosted search
+We are using the hosted search option where Algolia runs the docsearch-scraper.
+
 * [docsearch docs](https://docsearch.algolia.com/docs/what-is-docsearch)
 * [docsearch Discourse forum](https://discourse.algolia.com/tag/docsearch)
+* [FAQ](https://docsearch.algolia.com/docs/faq)
 
 ### specific issues
 
 * [Experience and advice for dealing with indexing of code in software documentation?](https://discourse.algolia.com/t/experience-and-advice-for-dealing-with-indexing-of-code-in-software-documentation/8307): indexing `pre` and `code` tags? Advice: don't but you could add selectors for valuable occurences (but we cannot easily do it in sphinx-generated docs).
+
+### docsearch-scraper
+One can run the scraper by oneself and then serve that index. That's also recommended for debugging. If we do this, here are links to get started:
+* repo https://github.com/algolia/docsearch-scraper
+
 
 ## Relevant issues
 For details, look through the issue comments
