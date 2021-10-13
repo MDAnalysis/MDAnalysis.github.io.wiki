@@ -67,3 +67,41 @@ Please:
 - try [to implement the recommendations](https://community.algolia.com/docsearch/documentation/docsearch/recommendations/)
 - please feature [a sitemap](https://www.sitemaps.org/), it will be the most complete source of truth for our crawling.
 - [Allow edits from maintainer](https://help.github.com/en/articles/allowing-changes-to-a-pull-request-branch-created-from-a-fork)
+
+## Debugging search (v2)
+
+Run a local version of the scraper that has *index submission to algolia disabled* (to avoid running in limits for the free plan). For example, install https://github.com/orbeckst/docsearch-scraper/tree/dryrun
+
+Have the config file handy (e.g., by cloning https://github.com/algolia/docsearch-configs).
+
+Run the scraper and check the output
+```bash
+./docsearch run ../docsearch-configs/configs/mdanalysis.json 2>&1 | tee RUN.log
+less RUN.log
+```
+> DocSearch: https://www.mdanalysis.org 0 records)
+> Ignored: from start url https://userguide.mdanalysis.org/stable/index.html
+> Ignored: from start url https://docs.mdanalysis.org/stable/index.html
+> DocSearch: https://www.mdanalysis.org/pages/privacy/ 12 records)
+> DocSearch: https://www.mdanalysis.org/pages/used-by/ 30 records)
+...
+...
+> DocSearch: https://www.mdanalysis.org/2015/12/15/The_benefit_of_social_coding/ 6 records)
+> DocSearch: https://www.mdanalysis.org/distopia/search.html 0 records)
+> Ignored from sitemap: https://www.mdanalysis.org/distopia/genindex.html
+> Ignored from sitemap: https://www.mdanalysis.org/distopia/index.html
+> DocSearch: https://www.mdanalysis.org/distopia/api/vector_triple.html 0 records)
+> DocSearch: https://www.mdanalysis.org/distopia/api/helper_functions.html 0 records)
+> DocSearch: https://www.mdanalysis.org/distopia/api/distopia.html 0 records)
+> DocSearch: https://www.mdanalysis.org/distopia/building_distopia.html 0 records)
+```
+
+Interpretation of results:
+* lines with *N records* where N > 0: this is desired and shows that the scraper collected data records for the index
+* lines with *0 records*: the rules do not seem to correctly catch elements on the page for scraping
+* *Ignored: from start url*: started scraping by following but then hit a *stop_url*
+* *Ignored from sitemap:* : started scraping from sitemap (which is good!) and then hit a *stop_url*
+* Missing pages (e.g., nothing on the User Guide): check the sitemap file!!
+
+
+
