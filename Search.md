@@ -33,6 +33,8 @@ To change the configuration, make a PR against https://github.com/algolia/docsea
 
 The syntax is explained at https://docsearch.algolia.com/docs/config-file/
 
+### Selectors
+
 In order for anything to be indexed it must match one of the **selectors**
 - levels are mapped to heading tags
 - text is mapped to p, li, and similar tags
@@ -48,6 +50,47 @@ selectors": {
     "lvl4": "[itemprop='articleBody'] > .section h5, .page h5, .post h5, .body > .section h5",
     "text": "[itemprop='articleBody'] > .section p, .page p, .post p, .body > .section p, [itemprop='articleBody'] > .section li, .page li, .post li, .body > .section li"
   },
+```
+
+### mdanalysis.json
+Snap shot of [mdanalysis.json](https://github.com/algolia/docsearch-configs/blob/master/configs/mdanalysis.json)
+
+```xml
+{
+  "index_name": "mdanalysis",
+  "sitemap_urls": [
+    "https://www.mdanalysis.org/sitemapindex.xml"
+  ],
+  "start_urls": [
+    "https://docs.mdanalysis.org",
+    "https://userguide.mdanalysis.org",
+    "https://www.mdanalysis.org"
+  ],
+  "stop_urls": [
+    "https://www.mdanalysis.org/.*?//.*?",
+    "https://www.mdanalysis.org/blog",
+    "https://www.mdanalysis.org/mdanalysis",
+    "https://www.mdanalysis.org/docs",
+    "https://docs.mdanalysis.org/stable/.*",
+    "https://docs.mdanalysis.org/.*index.html$",
+    "https://userguide.mdanalysis.org/stable/.*",
+    "https://userguide.mdanalysis.org/.*-dev.*/.*",
+    "https://www.mdanalysis.org/.*index.html$",
+    "\\/_"
+  ],
+  "selectors": {
+    "lvl0": "[itemprop='articleBody'] > .section h1, .page h1, .post h1, .body > .section h1",
+    "lvl1": "[itemprop='articleBody'] > .section h2, .page h2, .post h2, .body > .section h2",
+    "lvl2": "[itemprop='articleBody'] > .section h3, .page h3, .post h3, .body > .section h3",
+    "lvl3": "[itemprop='articleBody'] > .section h4, .page h4, .post h4, .body > .section h4",
+    "lvl4": "[itemprop='articleBody'] > .section h5, .page h5, .post h5, .body > .section h5",
+    "text": "[itemprop='articleBody'] > .section p, .page p, .post p, .body > .section p, [itemprop='articleBody'] > .section li, .page li, .post li, .body > .section li, [itemprop='articleBody'] > .section dt, .body > .section dt"
+  },
+  "conversation_id": [
+    "569445928"
+  ],
+  "nb_hits": 18529
+}
 ```
 
 ## Working with sitemaps
