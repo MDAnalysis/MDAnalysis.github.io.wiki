@@ -79,6 +79,9 @@ Run the scraper and check the output
 ./docsearch run ../docsearch-configs/configs/mdanalysis.json 2>&1 | tee RUN.log
 less RUN.log
 ```
+
+### Example output
+```
 > DocSearch: https://www.mdanalysis.org 0 records)
 > Ignored: from start url https://userguide.mdanalysis.org/stable/index.html
 > Ignored: from start url https://docs.mdanalysis.org/stable/index.html
@@ -96,7 +99,8 @@ less RUN.log
 > DocSearch: https://www.mdanalysis.org/distopia/building_distopia.html 0 records)
 ```
 
-Interpretation of results:
+### Interpretation of results
+
 * lines with *N records* where N > 0: this is desired and shows that the scraper collected data records for the index
 * lines with *0 records*: the rules do not seem to correctly catch elements on the page for scraping
 * *Ignored: from start url*: started scraping by following but then hit a *stop_url*
