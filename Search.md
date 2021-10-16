@@ -35,7 +35,7 @@ The syntax is explained at https://docsearch.algolia.com/docs/config-file/
 
 ### Selectors
 
-In order for anything to be indexed it must match one of the **selectors**
+In order for anything to be indexed it must match one of the [CSS **selectors**](https://www.w3schools.com/cssref/css_selectors.asp)
 - levels are mapped to heading tags
 - text is mapped to p, li, and similar tags
 - examine the produced documentation with the Firefox Web Developer Tool or similar to see which CSS elements apply to the content that should be indexed
