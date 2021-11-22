@@ -13,6 +13,7 @@ We are using the hosted search option where Algolia runs the docsearch-scraper.
   * update: we migrated to v3 in Novemeber 2021
 * [docsearch v3 docs](https://docsearch.algolia.com/docs/what-is-docsearch)
   * [FAQ v3](https://docsearch.algolia.com/docs/faq)
+  * [migrating from legacy](https://docsearch.algolia.com/docs/migrating-from-legacy/)
 * [docsearch Discourse forum](https://discourse.algolia.com/tag/docsearch)
 
 ### specific issues
