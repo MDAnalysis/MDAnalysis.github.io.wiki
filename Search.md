@@ -1,4 +1,4 @@
-The search functionality is provided by algolia and is known as [algolia DocSearch](https://docsearch.algolia.com/)
+The search functionality is provided by algolia and is known as [algolia DocSearch](https://docsearch.algolia.com/). We are running docsearch v3.
 
 ## Configuration
 * ["mdanalysis" dashboard](https://www.algolia.com/apps/Y8HJT3NO22/dashboard) (application ID Y8HJT3NO22)
