@@ -1,12 +1,16 @@
 The search functionality is provided by algolia and is known as [algolia DocSearch](https://docsearch.algolia.com/)
 
-## Documentation
+## Configuration
+* ["mdanalysis" dashboard](https://www.algolia.com/apps/Y8HJT3NO22/dashboard) (application ID Y8HJT3NO22)
+* [crawler configuration](https://crawler.algolia.com/)
 
+## Documentation
 ### Hosted search
 We are using the hosted search option where Algolia runs the docsearch-scraper.
 
-* [docsearch v2 (legacy) docs](https://docsearch.algolia.com/docs/legacy/dropdown) — we are still using v2 but they are [migrating v2 to v3](https://docsearch.algolia.com/docs/migrating-from-legacy)
+* <strike>[docsearch v2 (legacy) docs](https://docsearch.algolia.com/docs/legacy/dropdown) — we are still using v2 but they are [migrating v2 to v3](https://docsearch.algolia.com/docs/migrating-from-legacy)</strike>
   * [FAQ v2](https://docsearch.algolia.com/docs/legacy/faq)
+  * update: we migrated to v3 in Novemeber 2021
 * [docsearch v3 docs](https://docsearch.algolia.com/docs/what-is-docsearch)
   * [FAQ v3](https://docsearch.algolia.com/docs/faq)
 * [docsearch Discourse forum](https://discourse.algolia.com/tag/docsearch)
@@ -26,12 +30,13 @@ For details, look through the issue comments
 - add search box [#73](https://github.com/MDAnalysis/MDAnalysis.github.io/issues/73)
 - restrict DocSearch to relevant parts of the site [#77](https://github.com/MDAnalysis/MDAnalysis.github.io/issues/77)
 - sitemapindex [#79](https://github.com/MDAnalysis/MDAnalysis.github.io/issues/79)
+- update to v3 [#211](https://github.com/MDAnalysis/MDAnalysis.github.io/issues/211)
 
 ## Configuration
 
-To change the configuration, make a PR against https://github.com/algolia/docsearch-configs/blob/master/configs/mdanalysis.json
+For v3, use the crawler interface https://crawler.algolia.com/ 
 
-The syntax is explained at https://docsearch.algolia.com/docs/config-file/
+<strike>To change the configuration, make a PR against https://github.com/algolia/docsearch-configs/blob/master/configs/mdanalysis.json</strike>. The syntax is explained at https://docsearch.algolia.com/docs/config-file/ 
 
 ### Selectors
 
